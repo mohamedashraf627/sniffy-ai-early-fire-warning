@@ -1,8 +1,8 @@
 import streamlit as st
 import pandas as pd
-from .config import SENSOR_COLUMNS, ARTIFACT_PATH
-from .features import validate_sensor_frame, DataValidationError
-from .inference import load_model_bundle, predict_history, ModelUnavailableError
+from src.config import SENSOR_COLUMNS, ARTIFACT_PATH
+from src.features import validate_sensor_frame, DataValidationError
+from src.inference import load_model_bundle, predict_history, ModelUnavailableError
 
 st.set_page_config(page_title="Sniffy | Fire-Risk Research", page_icon="🔥", layout="wide")
 st.title("🔥 Sniffy")
