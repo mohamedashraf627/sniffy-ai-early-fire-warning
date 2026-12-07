@@ -1,0 +1,1 @@
+Model artifacts are intentionally excluded from Git. A validated research artifact is written here only if the Leave-One-Recording-Group-Out evaluation passes all internal gates. Passing these research gates does not establish life-safety certification.
