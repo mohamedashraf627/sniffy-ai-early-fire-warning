@@ -1,0 +1,30 @@
+# Two independently deployable research/demo services. Neither is a certified alarm.
+services:
+  - type: web
+    name: sniffy-dashboard
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: python -m pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: streamlit run src/ui.py --server.address 0.0.0.0 --server.port $PORT --server.headless true
+    healthCheckPath: /_stcore/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.10
+      - key: SNIFFY_DEPLOYMENT_ENV
+        value: render-demo
+  - type: web
+    name: sniffy-api
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: python -m pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: uvicorn src.api:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /healthz
+    autoDeployTrigger: commit
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.10
+      - key: SNIFFY_DEPLOYMENT_ENV
+        value: render-demo
