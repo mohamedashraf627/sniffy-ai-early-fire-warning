@@ -1,0 +1,1 @@
+Do not commit raw sensor logs or personal/building identifiers to this public repository. Keep raw data in access-controlled storage and only use approved, de-identified, documented research datasets.
